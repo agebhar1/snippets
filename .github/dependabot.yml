@@ -19,6 +19,9 @@ updates:
       time: "05:00"
     commit-message:
       prefix: chore
+    groups:
+      monorepo-dependencies:
+        group-by: dependency-name
 
   - package-ecosystem: npm
     directories:
@@ -30,3 +33,7 @@ updates:
       time: "05:00"
     commit-message:
       prefix: chore
+    groups:
+      monorepo-dependencies:
+        group-by: dependency-name
+
