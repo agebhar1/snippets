@@ -5,7 +5,7 @@ services:
   grafana:
     profiles:
       - ui
-    image: ${CONTAINER_REGISTRY:-}grafana/grafana:13.3.1
+    image: ${CONTAINER_REGISTRY:-}grafana/grafana:13.3.2
     volumes:
       - ./etc/grafana/provisioning:/etc/grafana/provisioning:ro
     environment:
