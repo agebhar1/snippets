@@ -18,7 +18,7 @@
         <surefire-plugin.version>3.6.1</surefire-plugin.version>
         <quarkus.package.jar.type>uber-jar</quarkus.package.jar.type>
         <assertj.version>3.27.7</assertj.version>
-        <awaitility.version>4.3.0</awaitility.version>
+        <awaitility.version>4.4.0</awaitility.version>
         <error-prone.version>2.53.0</error-prone.version>
         <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
         <json-unit.version>6.4.1</json-unit.version>
