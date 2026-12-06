@@ -1,0 +1,46 @@
+---
+name: retrofit
+
+services:
+  grafana:
+    image: ${CONTAINER_REGISTRY:-}grafana/grafana:13.3.2
+    volumes:
+      - ./etc/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    environment:
+      NO_PROXY: tempo,loki
+      # [security]
+      GF_AUTH_ANONYMOUS_ENABLED: true
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: true
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  loki:
+    image: ${CONTAINER_REGISTRY:-}grafana/loki:3.7.11
+    volumes:
+      - ./etc/loki/config.yml:/etc/loki/config.yml:ro
+      - loki_data:/var/lib/loki
+    command:
+      - -config.file=/etc/loki/config.yml
+      - -log.level=${LOKI_LOG_LEVEL:-info}
+    ports:
+      - "127.0.0.1:3100:3100"
+
+  tempo:
+    image: ${CONTAINER_REGISTRY:-}grafana/tempo:3.1.1
+    volumes:
+      - ./etc/tempo/config.yml:/etc/tempo.yml:ro
+      - tempo_data:/var/lib/tempo
+    command:
+      - -config.file
+      - /etc/tempo.yml
+    ports:
+      - "127.0.0.1:3200:3200"
+      - "127.0.0.1:14317:4317" # OTLP gRPC
+      - "127.0.0.1:14318:4318" # OTLP HTTP
+
+volumes:
+  grafana_data:
+  loki_data:
+  tempo_data:

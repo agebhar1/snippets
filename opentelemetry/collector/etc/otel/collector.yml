@@ -1,0 +1,57 @@
+---
+# https://opentelemetry.io/docs/collector/configuration/
+
+# https://opentelemetry.io/docs/collector/configuration/#extensions
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension
+extensions:
+  cgroup_runtime:
+  health_check:
+    path: "/health/status"
+  zpages:
+
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/storage/filestorage
+
+# https://opentelemetry.io/docs/collector/configuration/#receivers
+# https://github.com/open-telemetry/opentelemetry-collector/blob/main/receiver/README.md
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver
+receivers:
+  # https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver
+  file_log:
+    include: [ simple.log ]
+    operators: [ ]
+  nop:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+# https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/README.md
+exporters:
+  debug:
+    verbosity: detailed
+    use_internal_logger: false
+    output_paths: [ collector-debug.log ]
+  nop:
+  # https://grafana.com/docs/loki/latest/send-data/otel/
+  otlp_http:
+    endpoint: http://localhost:3100/otlp
+
+service:
+  extensions: [ cgroup_runtime, health_check, zpages ]
+  pipelines:
+    traces:
+      receivers: [ nop ]
+      processors: [ ]
+      exporters: [ nop ]
+
+    metrics:
+      receivers: [ nop ]
+      processors: [ ]
+      exporters: [ nop ]
+
+    logs:
+      receivers: [ otlp, file_log ]
+      processors: [ ]
+      exporters: [ otlp_http, debug ]
