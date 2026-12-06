@@ -1,0 +1,114 @@
+---
+# https://opentelemetry.io/docs/collector/configuration/
+
+# https://opentelemetry.io/docs/collector/configuration/#extensions
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension
+extensions:
+  cgroup_runtime:
+  # https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/extension/storage/filestorage/README.md
+  file_storage/receivers:
+    compaction:
+      on_start: true
+      on_rebound: true
+      # check_interval: 5s
+      cleanup_on_start: true
+      directory: storage/compaction
+      # max_transaction_size: 65536
+      # rebound_needed_threshold_mib: 100
+      # rebound_trigger_threshold_mib: 10
+    directory: storage/receivers
+    # directory_permissions: "0750"
+    # timeout: 1s
+    # fsync: false
+
+  file_storage/exporters:
+    compaction:
+      on_start: true
+      on_rebound: true
+      cleanup_on_start: true
+      directory: storage/compaction
+    directory: storage/exporters
+  health_check:
+    path: "/health/status"
+  zpages:
+    expvar:
+      enabled: true
+
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/storage/filestorage
+
+# https://opentelemetry.io/docs/collector/configuration/#receivers
+# https://github.com/open-telemetry/opentelemetry-collector/blob/main/receiver/README.md
+# https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver
+receivers:
+  # https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver
+  file_log/1:
+    include: [ simple.log, simple.log.* ]
+    # start_at: beginning
+    include_file_record_number: true
+    include_file_record_offset: true
+    retry_on_failure:
+      enabled: true
+    storage: file_storage/receivers
+    operators:
+      # https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/stanza/docs/operators/sanitize_utf8.md
+      - type: sanitize_utf8
+        field: body
+      # https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/stanza/docs/operators/regex_parser.md#parse-the-body-with-a-regular-expression-and-also-parse-the-timestamp
+      # https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/stanza/docs/types/timestamp.md
+      - type: regex_parser
+        parse_from: body
+        regex: '^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+[+-]\d{2}:\d{2})\s(?<message>.*)$'
+        timestamp:
+          parse_from: attributes.timestamp
+          layout_type: gotime
+          layout: '2006-01-02 15:04:05.999999999Z07:00'
+          drop_field: true
+      # https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/stanza/docs/operators/move.md
+      - type: move
+        from: attributes.message
+        to: body
+  nop:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+# https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/README.md
+exporters:
+  debug:
+    verbosity: detailed
+    use_internal_logger: false
+    output_paths: [ collector-debug.log ]
+  nop:
+  # https://grafana.com/docs/loki/latest/send-data/otel/
+  otlp_http:
+    endpoint: http://localhost:3100/otlp
+    sending_queue:
+      storage: file_storage/exporters
+
+processors:
+  nop:
+    log_level: info # default: debug
+
+service:
+  extensions: [ cgroup_runtime, file_storage/receivers, file_storage/exporters, health_check, zpages ]
+  pipelines:
+    traces:
+      receivers: [ nop ]
+      processors: [ ]
+      exporters: [ nop ]
+    metrics:
+      receivers: [ nop ]
+      processors: [ ]
+      exporters: [ nop ]
+    logs:
+      receivers: [ otlp, file_log/1 ]
+      processors: [ nop ]
+      exporters: [ otlp_http, debug ]
+  telemetry:
+    logs:
+    # level: debug
+    # encoding: json
+    # output_paths: [ otelcol.log.json ]
