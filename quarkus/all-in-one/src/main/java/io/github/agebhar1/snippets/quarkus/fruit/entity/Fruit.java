@@ -36,14 +36,6 @@ public class Fruit {
         /* required by JPA */
     }
 
-    public Fruit(UUID uuid, long version, String name, String description, Metadata metadata) {
-        this.id = uuid;
-        this.version = version;
-        this.name = name;
-        this.description = description;
-        this.metadata = metadata;
-    }
-
     public UUID getId() {
         return id;
     }
@@ -62,6 +54,16 @@ public class Fruit {
 
     public Metadata getMetadata() {
         return metadata;
+    }
+
+    public Fruit copyUpdatedBy(Fruit fruit) {
+        var entity = new Fruit();
+        entity.id = id;
+        entity.version = fruit.version;
+        entity.name = fruit.name;
+        entity.description = fruit.description;
+        entity.metadata = metadata;
+        return entity;
     }
 
     @Override

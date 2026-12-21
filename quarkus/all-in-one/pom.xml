@@ -13,13 +13,14 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
         <skipITs>true</skipITs>
         <surefire-plugin.version>3.7.0</surefire-plugin.version>
         <quarkus.package.jar.type>uber-jar</quarkus.package.jar.type>
         <assertj.version>3.27.7</assertj.version>
         <awaitility.version>4.4.0</awaitility.version>
         <error-prone.version>2.54.0</error-prone.version>
+        <jackson2.version>2.23.1</jackson2.version>
         <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
         <json-unit.version>6.4.1</json-unit.version>
         <jspecify.version>1.0.1</jspecify.version>
@@ -27,11 +28,17 @@
         <logging-manager.version>4.0.0</logging-manager.version>
         <nullaway.version>0.14.4</nullaway.version>
         <opentelemetry-javaagent.version>2.34.0</opentelemetry-javaagent.version>
-        <resteasy-problem.version>3.32.1</resteasy-problem.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson2.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>com.fasterxml.uuid</groupId>
                 <artifactId>java-uuid-generator</artifactId>
@@ -53,11 +60,6 @@
                 <groupId>io.quarkiverse.loggingmanager</groupId>
                 <artifactId>quarkus-logging-manager</artifactId>
                 <version>${logging-manager.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.quarkiverse.resteasy-problem</groupId>
-                <artifactId>quarkus-resteasy-problem</artifactId>
-                <version>${resteasy-problem.version}</version>
             </dependency>
             <dependency>
                 <groupId>net.javacrumbs.json-unit</groupId>
@@ -87,6 +89,14 @@
     </dependencyManagement>
 
     <dependencies>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.uuid</groupId>
             <artifactId>java-uuid-generator</artifactId>
@@ -144,6 +154,10 @@
             <artifactId>quarkus-smallrye-health</artifactId>
         </dependency>
         <dependency>
+            <groupId>io.quarkiverse.httpproblem</groupId>
+            <artifactId>quarkus-http-problem</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.quarkiverse.loggingjson</groupId>
             <artifactId>quarkus-logging-json</artifactId>
         </dependency>
@@ -151,10 +165,6 @@
             <groupId>io.quarkiverse.loggingmanager</groupId>
             <artifactId>quarkus-logging-manager</artifactId>
             <scope>runtime</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.quarkiverse.resteasy-problem</groupId>
-            <artifactId>quarkus-resteasy-problem</artifactId>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>

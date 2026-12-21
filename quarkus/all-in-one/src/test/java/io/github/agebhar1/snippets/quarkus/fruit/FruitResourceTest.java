@@ -73,7 +73,7 @@ class FruitResourceTest {
                     INSERT INTO fruit(id, version, name, description, created_at, updated_at)
                     VALUES ('019b30dc-bd8a-7de1-858e-382aad5678c1', 1, 'Pineapple', 'Tropical fruit', '2025-12-25T12:47:41+01:00', '2025-12-25T12:47:41+01:00');
                     """;
-            em.createNativeQuery(query).executeUpdate();
+            em.createNativeStatement(query).execute();
         }
     }
 
@@ -370,6 +370,7 @@ class FruitResourceTest {
             delete   | none
             list     | none
             update   | none
+            update   | OptimisticLockException
             """)
     @Order(Integer.MAX_VALUE)
     @DisplayName("GET /q/metrics should include endpoint (method) metrics by @Timed")
@@ -385,8 +386,7 @@ class FruitResourceTest {
                         metric("method_timed_seconds", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method), label("quantile", "0.99")),
                         metric("method_timed_seconds", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method), label("quantile", "0.999")),
                         metric("method_timed_seconds_count", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method)),
-                        metric("method_timed_seconds_sum", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method)),
-                        metric("method_timed_seconds_bucket", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method), label("le", "+Inf"))
+                        metric("method_timed_seconds_sum", label("class", FruitResource.class.getCanonicalName()), label("exception", exception), label("method", method))
                 ));
     }
 

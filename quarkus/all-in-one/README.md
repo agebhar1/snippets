@@ -243,7 +243,6 @@ Screenshot of Explore » Tempo in Grafana after running test(s):
 
 * Project with micrometer-opentelemetry bridge doesn't produce values in buckets for histogram
   metric [#51741](https://github.com/quarkusio/quarkus/issues/51741)
-* Add `@Timed` service level objective support [#55002](https://github.com/quarkusio/quarkus/pull/55002)
 
 ---
 
