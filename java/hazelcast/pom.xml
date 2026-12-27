@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.agebhar1</groupId>
+    <artifactId>snippets-java-hazelcast</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <name>snippets-java-hazelcast</name>
+    <description>Snippets for Hazelcast</description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- dependency version(s) -->
+        <hazelcast.version>5.7.0</hazelcast.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.hazelcast</groupId>
+                <artifactId>hazelcast</artifactId>
+                <version>${hazelcast.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.hazelcast</groupId>
+            <artifactId>hazelcast</artifactId>
+        </dependency>
+        <!-- scope: compile -->
+        <!-- scope: test -->
+        <!-- scope: provided -->
+    </dependencies>
+
+    <build>
+    </build>
+
+</project>
