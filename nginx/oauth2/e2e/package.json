@@ -10,7 +10,7 @@
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "6.1.2",
     "@vitest/eslint-plugin": "1.6.30",
-    "chrome-har": "2.0.1",
+    "chrome-har": "2.0.2",
     "eslint": "10.17.0",
     "puppeteer": "26.3.0",
     "vitest": "5.1.2"
